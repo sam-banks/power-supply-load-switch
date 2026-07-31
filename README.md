@@ -5,7 +5,7 @@ This project is aimed at bench power supplies which don't have integrated output
 * Robust enough to handle all the usual requirements of a bench PSU
 * Will eventually be permanently attached to PSU
 
-The design as it currently stands is not final but an intermediary board to validate the design.
+The design as it currently stands is not final but an intermediary board to validate the design. Focus and progress is sporadic but ongoing.
 The schematic and PCB were designed in Kicad. A PDF of the schematic is available [here](assets/psu-load-switch-schematic.pdf).
 
 
