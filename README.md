@@ -1,11 +1,16 @@
 # Intro
-This project is aimed at bench power supplies which don't have integrated output switches. It's goals are:
+This project is aimed at bench power supplies which don't have integrated output switches. Its goals are:
 * As simple as possible to achieve the goal. There's no need for a MCU and all of its associated parts
 * Low current footprint as it's expected to eventually be hard-wired into the PSU's main PCB
 * Robust enough to handle all the usual requirements of a bench PSU
 * Will eventually be permanently attached to PSU
 
-The design as it currently stands is not final but a intermediary board to validate the design.
+The design as it currently stands is not final but an intermediary board to validate the design.
+The schematic and PCB were designed in Kicad. A PDF of the schematic is available [here](assets/psu-load-switch-schematic.pdf).
+
+
+# Licence
+This repository and its contents are licenced under the CERN-OHL-P v2 open hardware licence and you are free to use it how you want.
 
 
 # Design calculations
@@ -63,7 +68,7 @@ The following is a non-exhaustive list of testing to perform:
 
 
 # Testing and design notes
-## October 2025
+## January 2024
 MIC5283 line regulation (measured at constant 25mA load):
 Vin: 8V Vout: 5.0208V
 Vin: 30.04V Vout: 5.0212V
@@ -78,7 +83,7 @@ No appreciable current passes when VCC + GND are reversed on input headers (DMP1
 
 The green LED was too bright at about ~3mA so R13 was increased to 1.6K but is still too bright. R13 needs to be increased some more.
 
-## February 2026
+## February 2024
 Noticed when holding the switch down that a reasonably high current was being consumed (~25mA). This turned out to be shoot through current because when holding down the switch, R1 and R2 caused a voltage divider centered around 2.3V which was being applied to the inverter's input. Changing R2 to 10K, which doesn't affect the switch RC debounce time, produces no appreciable current consumption for U1 when holding it down.
 
 The U1 input rise and fall times were measured and while not stable at a particular value, were over 25nS. U1 has been changed to the inverter with Schmitt Triggers (SN74LVC2G14)
